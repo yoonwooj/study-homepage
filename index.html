@@ -1,15 +1,1166 @@
-<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#13a66b" />
-    <meta name="description" content="초등 국어·사회·과학, 평일 매일 새로운 20문제를 풀며 공부 습관을 만들어 보세요." />
-    <title>매일 성장하는 공부 습관</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>데일리20 (Daily20) — 하루 20문제, 월 5,900원</title>
+  <style>
+    @font-face {
+      font-family: 'SUIT';
+      src: url('SUIT-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SUIT';
+      src: url('SUIT-SemiBold.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SUIT';
+      src: url('SUIT-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SUIT';
+      src: url('SUIT-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SUIT';
+      src: url('SUIT-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SUIT';
+      src: url('SUIT-ExtraBold.ttf') format('truetype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #FFFFFF;
+      --bg-subtle: #F9FAFB;
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --ink-3: #8B95A1;
+      --green: #00B862;
+      --green-hover: #00A055;
+      --green-soft: #EBF9F2;
+      --line: #F0F1F3;
+      --line-strong: #E2E5E9;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111418;
+        --bg-subtle: #181C22;
+        --ink: #F2F4F6;
+        --ink-2: #B0B8C1;
+        --ink-3: #8B95A1;
+        --green: #00C46A;
+        --green-hover: #00B05F;
+        --green-soft: rgba(0, 196, 106, 0.14);
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'SUIT', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body { padding-top: 62px; }
+
+    /* 헤더 */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (prefers-color-scheme: dark) {
+      .header { background: rgba(17, 20, 24, 0.9); }
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .header-inner { padding: 11px 24px; gap: 16px; }
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+      min-width: 0;
+    }
+    .logo-name {
+      position: relative;
+      z-index: 2;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1;
+      white-space: nowrap;
+      text-shadow: 0 0 2px var(--bg);
+    }
+    .logo-badge {
+      position: relative;
+      z-index: 1;
+      margin-left: -8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      padding: 5px 10px 5px 13px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .logo-spark {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+    .logo-sub {
+      display: inline;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-3);
+      padding-left: 8px;
+      border-left: 1px solid var(--line-strong);
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+    @media (min-width: 600px) {
+      .logo-sub { font-size: 12.5px; padding-left: 10px; }
+    }
+    .header-btns {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (min-width: 768px) { .header-btns { display: flex; } }
+    .btn-text {
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+    .btn-text:hover { color: var(--ink); background: var(--bg-subtle); }
+    .btn-soft {
+      color: var(--green);
+      background: var(--green-soft);
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-solid {
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn-solid:hover { background: var(--green-hover); }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0;
+    }
+    .hamburger-btn svg { width: 18px; height: 18px; }
+    @media (min-width: 768px) { .hamburger-btn { display: none; } }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 20px 18px;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+    }
+    .mobile-menu.open { display: flex; }
+    @media (min-width: 768px) { .mobile-menu { display: none !important; } }
+    .mobile-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .mobile-menu .m-login { color: var(--ink); background: var(--bg-subtle); }
+    .mobile-menu .m-signup { color: var(--green); background: var(--green-soft); }
+    .mobile-menu .m-trial { color: #fff; background: var(--green); }
+
+    /* 히어로 */
+    .hero-band {
+      padding: 68px 24px 64px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 820px) {
+      .hero-band { padding: 92px 24px 84px; }
+    }
+    .hero {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      margin: 0 0 14px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      margin: 0 0 28px;
+    }
+    .cta-btn-lg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--green);
+      color: #fff;
+      border-radius: 12px;
+      padding: 15px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .cta-btn-lg:hover { background: var(--green-hover); }
+    .hero-meta {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--ink-3);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    /* 기기 쇼케이스 */
+    .device-stage {
+      position: relative;
+      max-width: 840px;
+      margin: 56px auto 0;
+      padding: 0 4px;
+    }
+    .device-bubbles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .cute-bubble {
+      position: absolute;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Gaegu', 'Nanum Pen', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .cute-bubble.left { top: -24px; left: 4px; color: var(--ink-2); transform: rotate(-2deg); }
+    .cute-bubble.right { top: 14%; right: 4px; color: var(--green); transform: rotate(2deg); }
+    .cute-arrow { width: 18px; height: 11px; opacity: 0.7; }
+    @media (min-width: 820px) {
+      .cute-bubble { font-size: 19px; }
+      .cute-arrow { width: 20px; height: 12px; }
+      .cute-bubble.left { top: -30px; left: 28px; }
+      .cute-bubble.right { top: 68px; right: 20px; }
+    }
+    .cute-bubble-bottom {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+    .cute-bubble-bottom .cute-bubble {
+      position: static;
+      transform: none;
+      color: var(--ink-3);
+      font-size: 15px;
+      flex-direction: row;
+      gap: 6px;
+      white-space: normal;
+      text-align: center;
+    }
+    @media (min-width: 820px) {
+      .cute-bubble-bottom { margin-top: 22px; }
+      .cute-bubble-bottom .cute-bubble { font-size: 18px; }
+    }
+    .device-showcase {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .dev-frame {
+      background: #1D2229;
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow: 0 12px 32px rgba(25, 31, 40, 0.08);
+      position: relative;
+      min-width: 0;
+    }
+    .dev-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 7px;
+      background: #fff;
+    }
+    .dev-pc { width: 52%; z-index: 1; padding: 14px 5px 5px; margin-right: -22px; }
+    .dev-pc::before {
+      content: '● ● ●';
+      position: absolute;
+      top: 4px;
+      left: 9px;
+      font-size: 5px;
+      letter-spacing: 2px;
+      color: #6B7684;
+    }
+    .dev-tablet { width: 28%; z-index: 2; padding: 5px 4px; margin-right: -18px; }
+    .dev-mobile { width: 20%; z-index: 3; border-radius: 14px; padding: 6px 4px; }
+    @media (max-width: 600px) {
+      .device-showcase { margin-top: 24px; }
+      .dev-pc { width: 54%; margin-right: -12px; padding: 11px 3px 3px; border-radius: 8px; }
+      .dev-tablet { width: 30%; margin-right: -10px; padding: 4px; border-radius: 8px; }
+      .dev-mobile { width: 22%; padding: 4px 3px; border-radius: 10px; }
+      .dev-frame img { border-radius: 5px; }
+    }
+
+    /* 공통 섹션 */
+    .section-wrap {
+      padding: 72px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 820px) {
+      .section-wrap { padding: 104px 24px; }
+    }
+    .section-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .sec-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .sec-title {
+      font-size: clamp(24px, 3.4vw, 32px);
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .sec-desc {
+      margin: 12px auto 0;
+      max-width: 480px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    /* 왜 매일 20문제인가요? (박스 없는 깔끔한 3열) */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 820px) {
+      .why-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 44px;
+      }
+    }
+    .why-item {
+      padding-top: 18px;
+      border-top: 2px solid var(--line-strong);
+    }
+    .why-num {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .why-item h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+    .why-item p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    /* 월간 학습 결과표 */
+    .report-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+    @media (min-width: 820px) {
+      .report-card { padding: 40px 44px; }
+    }
+    .report-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .report-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .report-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .report-kpis strong {
+      margin-left: 6px;
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .report-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 28px;
+    }
+    @media (min-width: 820px) {
+      .report-body {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+    }
+    .chart-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bar-row { margin-bottom: 13px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .bar-meta span:last-child { color: var(--ink-3); font-weight: 600; font-size: 12px; }
+    .bar-track {
+      height: 7px;
+      background: var(--line-strong);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { background: var(--green); height: 100%; border-radius: 999px; }
+    .trend-wrap {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-strong);
+    }
+    .trend-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: end;
+      height: 96px;
+      padding-top: 8px;
+    }
+    .t-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .t-val { font-size: 11px; font-weight: 700; color: var(--ink-2); }
+    .t-col:last-child .t-val { color: var(--green); font-weight: 800; }
+    .t-track {
+      width: 100%;
+      max-width: 28px;
+      flex: 1;
+      background: var(--line);
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .t-bar { width: 100%; border-radius: 6px 6px 0 0; }
+    .t-bar.p1 { background: #CBEFE0; }
+    .t-bar.p2 { background: #9CE1C3; }
+    .t-bar.p3 { background: #52CF98; }
+    .t-bar.p4 { background: var(--green); }
+    .t-lbl { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+
+    .insight-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .insight-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .insight-row:first-child { padding-top: 0; }
+    .insight-row:last-child { padding-bottom: 0; border-bottom: none; }
+    .insight-tag {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .insight-row:first-child .insight-tag { color: var(--green); }
+    .insight-row p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .insight-row strong { color: var(--ink); font-weight: 700; }
+    .report-caption {
+      margin-top: 12px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+
+    /* 실제 문제 화면 */
+    .quiz-stack {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .quiz-card-shot {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(25, 31, 40, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .quiz-card-shot img { width: 100%; height: auto; display: block; }
+    .quiz-card-shot.ox { z-index: 1; }
+    .quiz-card-shot.choice { margin-top: -14px; z-index: 3; }
+    .quiz-card-shot.short { margin-top: -14px; z-index: 2; }
+    .quiz-card-shot.active {
+      z-index: 10;
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(0, 184, 98, 0.14);
+      border-color: var(--green);
+    }
+    @media (min-width: 820px) {
+      .quiz-stack {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 12px 0;
+      }
+      .quiz-card-shot {
+        width: 36%;
+        max-width: 360px;
+        margin-top: 0 !important;
+      }
+      .quiz-card-shot.ox { transform: translateY(8px); margin-right: -28px; }
+      .quiz-card-shot.choice { transform: translateY(-8px); z-index: 4; }
+      .quiz-card-shot.short { transform: translateY(8px); margin-left: -28px; }
+      .quiz-card-shot.active { z-index: 10; transform: translateY(-10px) scale(1.04); }
+    }
+
+    /* 하루한자 & 오늘의 영어명언 (깔끔한 높이 정렬, 이중 테두리 제거) */
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    @media (min-width: 820px) {
+      .bonus-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+    .bonus-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .bonus-text {
+      min-height: 76px;
+    }
+    .bonus-text h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .bonus-text p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .shot-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* FAQ 아코디언 */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line-strong);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .faq-q:hover { color: var(--green); }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--ink-3);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+      color: var(--green);
+    }
+    .faq-a {
+      display: none;
+      padding: 0 4px 20px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* 하단 CTA */
+    .bottom-cta {
+      padding: 84px 24px;
+      text-align: center;
+    }
+    .bottom-cta h2 {
+      font-size: clamp(24px, 3.4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin: 0 0 26px;
+    }
+
+    /* 푸터 */
+    .footer-wrap {
+      border-top: 1px solid var(--line);
+    }
+    .footer {
+      padding: 28px 24px calc(32px + env(safe-area-inset-bottom));
+      max-width: 980px;
+      margin: 0 auto;
+      font-size: 12px;
+      color: var(--ink-3);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-name">Daily</span>
+        <span class="logo-badge">
+          20
+          <svg class="logo-spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="#FFD43B"/>
+          </svg>
+        </span>
+        <span class="logo-sub">매일 성장하는 공부 습관</span>
+      </a>
+      <!--
+      <nav class="nav">
+        <a href="#intro">서비스 소개</a>
+        <a href="#subjects">과목 안내</a>
+        <a href="#bonus">학습 미리보기</a>
+      </nav>
+      -->
+      <div class="header-btns">
+        <a href="https://study.yoonwooj.workers.dev/login" target="_blank" rel="noopener noreferrer" class="btn-text">로그인</a>
+        <a href="https://study.yoonwooj.workers.dev/signup" class="btn-soft">회원가입</a>
+        <a href="https://study.yoonwooj.workers.dev/trial" class="btn-solid">2주 무료 체험</a>
+      </div>
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="메뉴 열기" aria-expanded="false" onclick="toggleMobileMenu()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="https://study.yoonwooj.workers.dev/login" target="_blank" rel="noopener noreferrer" class="m-login" onclick="closeMobileMenu()">로그인</a>
+      <a href="https://study.yoonwooj.workers.dev/signup" class="m-signup" onclick="closeMobileMenu()">회원가입</a>
+      <a href="https://study.yoonwooj.workers.dev/trial" class="m-trial" onclick="closeMobileMenu()">2주 무료 체험</a>
+    </div>
+  </header>
+
+  <!-- 히어로 -->
+  <section class="hero-band">
+    <div class="hero">
+      <div class="hero-kicker">초등학생을 위한 매일 학습 · 월 5,900원</div>
+      <h1>하루 20문제,<br>공부 습관이 달라집니다</h1>
+      <p class="hero-sub">
+        커피 한 잔 값 5,900원으로 월~금 매일 새로운 20문제.<br>
+        부담 없이 시작해 매일의 공부 습관을 만들어요.
+      </p>
+      <a href="https://study.yoonwooj.workers.dev/trial" class="cta-btn-lg">2주 무료 체험 신청하기</a>
+      <div class="hero-meta">
+        <span>✓ 평일 매일 20문제</span>
+        <span>✓ 1·2학년 국어·바른생활·통합</span>
+        <span>✓ 3~6학년 국어·사회·과학</span>
+        <span>✓ 약정 없이 시작</span>
+        <span>✓ 패밀리 요금제 (아이 3명 월 7,900원)</span>
+      </div>
+    </div>
+
+    <div class="device-stage">
+      <div class="device-bubbles">
+        <div class="cute-bubble left">
+          <span>🚌 셔틀 기다리면서~</span>
+          <svg class="cute-arrow" viewBox="0 0 36 20" fill="none">
+            <path d="M6 4 C14 14, 24 14, 30 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M25 7 L31 10 L27 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="cute-bubble right">
+          <span>👋 친구 기다리면서~</span>
+          <svg class="cute-arrow" viewBox="0 0 36 20" fill="none">
+            <path d="M30 4 C22 14, 12 14, 6 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M11 7 L5 10 L9 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="device-showcase">
+        <div class="dev-frame dev-pc">
+          <img src="device-pc.png" alt="PC 국어 학습 화면" />
+        </div>
+        <div class="dev-frame dev-tablet">
+          <img src="device-tablet.png" alt="태블릿 사회 학습 화면" />
+        </div>
+        <div class="dev-frame dev-mobile">
+          <img src="device-mobile.png" alt="모바일 과학 학습 화면" />
+        </div>
+      </div>
+      <div class="cute-bubble-bottom">
+        <div class="cute-bubble">
+          <span>✨ 전용 기기값 없이 모든 디바이스에서 바로!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 왜 매일 20문제인가요? -->
+  <section class="section-wrap" id="why">
+    <div class="section-inner">
+      <div class="sec-head">
+        <h2 class="sec-title">왜 매일 20문제일까요?</h2>
+        <p class="sec-desc">몰아 푸는 문제집보다 하루 10분의 꾸준함이 실력을 만듭니다.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-num">01</span>
+          <h3>하루 10분 공부 루틴</h3>
+          <p>두꺼운 문제집에 지치기 전에, 틈새 시간 10분으로 매일 책상 앞 루틴이 잡혀요.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-num">02</span>
+          <h3>자연스러운 복습 · 예습</h3>
+          <p>배운 단원은 탄탄히 복습하고, 아직 안 배운 단원은 가볍게 미리 접해 수업이 쉬워져요.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-num">03</span>
+          <h3>오답만 모아 약점 보완</h3>
+          <p>틀린 문제가 자동으로 쌓이고 월간 결과표로 정리돼 부족한 단원이 한눈에 보여요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 월간 학습 분석 -->
+  <section class="section-wrap" id="intro">
+    <div class="section-inner">
+      <div class="sec-head">
+        <h2 class="sec-title">우리 아이 이번 달 학습 결과표</h2>
+        <p class="sec-desc">매월 푼 문제의 정답과 오답을 분석해 잘한 점과 보완할 점을 정리해서 한 달에 한 번 보내드려요.</p>
+      </div>
+
+      <div class="report-card">
+        <div class="report-head">
+          <div class="report-title">12월 월간 리포트</div>
+          <div class="report-kpis">
+            <span>푼 문제<strong>380문제</strong></span>
+            <span>평균 정답률<strong style="color:var(--green);">87%</strong></span>
+            <span>출석<strong>19 / 22일</strong></span>
+          </div>
+        </div>
+
+        <div class="report-body">
+          <div>
+            <div class="chart-sub"><span>과목별 정답률</span></div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>국어</span><span>110 / 120 (92%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>과학</span><span>123 / 140 (88%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:88%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>사회</span><span>97 / 120 (81%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:81%;"></div></div>
+            </div>
+
+            <div class="trend-wrap">
+              <div class="chart-sub" style="margin-bottom:4px;">
+                <span>주차별 정답률</span>
+                <span style="font-size:12px;color:var(--green);font-weight:700;">+16%p 성장</span>
+              </div>
+              <div class="trend-bars">
+                <div class="t-col"><span class="t-val">78%</span><div class="t-track"><div class="t-bar p1" style="height:78%;"></div></div><span class="t-lbl">1주차</span></div>
+                <div class="t-col"><span class="t-val">84%</span><div class="t-track"><div class="t-bar p2" style="height:84%;"></div></div><span class="t-lbl">2주차</span></div>
+                <div class="t-col"><span class="t-val">89%</span><div class="t-track"><div class="t-bar p3" style="height:89%;"></div></div><span class="t-lbl">3주차</span></div>
+                <div class="t-col"><span class="t-val">94%</span><div class="t-track"><div class="t-bar p4" style="height:94%;"></div></div><span class="t-lbl">4주차</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-list">
+            <div class="insight-row">
+              <div class="insight-tag">잘한 부분</div>
+              <p><strong>국어 문해력(92%)</strong>과 <strong>과학 '힘과 우리 생활'(90%)</strong>이 탄탄해요. 주관식 정답률도 14% 올랐습니다.</p>
+            </div>
+            <div class="insight-row">
+              <div class="insight-tag">챙겨볼 부분</div>
+              <p><strong>사회 '고장의 옛이야기'(74%)</strong>에서 오답이 많았어요. 오답노트 11문제를 다시 풀어보면 좋아요.</p>
+            </div>
+            <div class="insight-row">
+              <div class="insight-tag">다음 달 가이드</div>
+              <p>매일 20문제 습관이 잡혔어요. 주말 5분 오답 복습만 더하면 전 과목 90점대가 가능합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="report-caption">예시 화면</div>
+    </div>
+  </section>
+
+  <!-- 실제 문제 화면 -->
+  <section class="section-wrap" id="subjects">
+    <div class="section-inner">
+      <div class="sec-head">
+        <h2 class="sec-title">실제 학교 시험과 같은 문제 유형</h2>
+        <p class="sec-desc">O/X, 4지선다, 주관식까지 매일 푸는 20문제가 그대로 시험 대비가 됩니다.</p>
+      </div>
+
+      <div class="quiz-stack">
+        <div class="quiz-card-shot ox" onclick="focusQuizCard(this)">
+          <img src="quiz-real.png" alt="O/X 문제 실제 화면" />
+        </div>
+        <div class="quiz-card-shot choice" onclick="focusQuizCard(this)">
+          <img src="quiz-choice.png" alt="4지선다 문제 실제 화면" />
+        </div>
+        <div class="quiz-card-shot short" onclick="focusQuizCard(this)">
+          <img src="quiz-short.png" alt="주관식 문제 실제 화면" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하루한자 & 오늘의 영어명언 -->
+  <section class="section-wrap" id="bonus">
+    <div class="section-inner">
+      <div class="bonus-grid">
+        <div class="bonus-col">
+          <div class="bonus-text">
+            <h3>하루한자</h3>
+            <p>교과서 문해력의 바탕이 되는 한자급수 6·7·8급 빈출 한자를 매일 한 글자씩 획순대로 쓰고 익혀요.</p>
+          </div>
+          <div class="shot-frame">
+            <img src="hanja-real.png" alt="하루한자 실제 화면" />
+          </div>
+        </div>
+
+        <div class="bonus-col">
+          <div class="bonus-text">
+            <h3>오늘의 영어명언</h3>
+            <p>매일 새로운 영어 명언을 원어민 음성으로 듣고 속도 조절·반복 재생하며 자연스럽게 익혀요.</p>
+          </div>
+          <div class="shot-frame">
+            <img src="quote-real.png" alt="오늘의 영어명언 실제 화면" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ 아코디언 -->
+  <section class="section-wrap" id="faq">
+    <div class="section-inner">
+      <div class="sec-head">
+        <h2 class="sec-title">자주 묻는 질문</h2>
+        <p class="sec-desc">데일리20 이용 전 궁금한 점을 확인해 보세요.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="true">
+            <span>Q. 몇 학년부터 이용할 수 있고, 어떤 과목을 지원하나요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            초등학교 1학년부터 6학년까지 전 학년 이용할 수 있어요. 1·2학년은 국어·바른생활·통합 과목을 지원하며, 3~6학년은 국어·사회·과학 과목을 제공합니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 전용 태블릿이나 별도 앱 설치가 필요한가요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            아니요. PC, 태블릿, 스마트폰 등 웹 브라우저가 되는 기기라면 별도 전용 기기나 앱 설치 없이 바로 학습할 수 있어요.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 매일 어떤 문제 유형과 부가 학습이 나오나요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            평일(월~금) 매일 새로운 20문제가 실제 학교 시험과 같은 O/X·4지선다·주관식 유형으로 출제돼요. 한자급수 6·7·8급 빈출 한자를 획순대로 쓰는 '하루한자'와 원어민 음성으로 듣는 '오늘의 영어명언'도 함께 이용할 수 있습니다.
+          </div>
+        </div>
+
+        <!-- 비공개: 학교 진도 관련 FAQ (추후 오픈 시 주석 해제)
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 학교 진도에 맞춰 단원을 바꿀 수 있나요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            네. '이번 주 학습 범위' 메뉴에서 과목별로 학기·단원·장을 직접 선택할 수 있어요. 단, 학습 범위는 일주일에 한 번만 변경할 수 있습니다.
+          </div>
+        </div>
+        -->
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 틀린 문제는 다시 풀어볼 수 있나요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            네. 문제를 풀다 틀리면 과목별 '오답노트'에 자동으로 모여 그 주 동안 다시 풀 수 있어요. '기록'과 '이번 주 학습 전체보기'에서는 요일별 학습량과 정답률, 연속 학습일도 확인할 수 있습니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 2주 무료 체험이 끝나면 자동으로 결제되나요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            아니요. 14일 무료 체험은 카드 등록 없이 신청하며, 체험 기간이 끝나도 자동 결제되지 않습니다. (보호자 이메일·휴대폰 번호 기준 최초 1회 제공)
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 이용 요금과 약정이 어떻게 되나요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            1인 이용 시 월 5,900원, 아이 3명까지 함께 쓰는 패밀리 요금제는 월 7,900원이며 별도 약정 없이 부담 없이 이용할 수 있어요.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 일정 시간이 지나면 로그아웃이 되나요? 아이디·비밀번호를 잊어버렸어요.</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            안전을 위해 30분 동안 이용 기록이 없으면 자동으로 로그아웃되며, 다시 로그인하면 이어서 학습할 수 있어요. 아이디나 비밀번호를 잊으셨다면 로그인 화면 아래의 '아이디 찾기' 또는 '비밀번호 찾기'를 이용해 주세요.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 CTA -->
+  <section class="bottom-cta">
+    <h2>2주 무료 체험으로<br>부담 없이 시작해 보세요</h2>
+    <a href="https://study.yoonwooj.workers.dev/trial" class="cta-btn-lg">2주 무료 체험 신청하기</a>
+  </section>
+
+  <div class="footer-wrap">
+    <footer class="footer">
+      <div><strong>데일리20 (Daily20)</strong> · 초등학생을 위한 매일 학습 · 월 5,900원</div>
+      <div>언제 어디서나 · 국어·사회·과학 · 하루한자 · 매일의 한마디</div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('hamburgerBtn');
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('hamburgerBtn');
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    function focusQuizCard(el) {
+      document.querySelectorAll('.quiz-card-shot').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ba909ce442d84cccad31993db06faffd"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
 </html>
