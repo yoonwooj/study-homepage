@@ -118,7 +118,7 @@ export default function LandingPage() {
             <p>문제 유형을 다양하게 구성해 아이가 이해한 내용을 여러 방식으로 확인합니다.</p>
           </div>
           <div className="marketing-learning-types">
-            <article className="marketing-learning-type"><span className="learning-type-icon">✓</span><h3>4지선다형</h3><p>보기에서 알맞은 답을 선택하며 핵심 개념을 확인해요.</p></article>
+            <article className="marketing-learning-type"><span className="learning-type-icon">✓</span><h3>5지선다형</h3><p>보기에서 알맞은 답을 선택하며 핵심 개념을 확인해요.</p></article>
             <article className="marketing-learning-type"><span className="learning-type-icon">O X</span><h3>OX형</h3><p>문장을 읽고 맞는 내용인지 스스로 판단해요.</p></article>
             <article className="marketing-learning-type"><span className="learning-type-icon">Aa</span><h3>주관식</h3><p>배운 내용을 떠올려 직접 답을 입력해요.</p></article>
           </div>
