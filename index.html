@@ -812,8 +812,7 @@
     }
     @media (min-width: 820px) {
       .bonus-grid {
-        /* 세로로 긴 명언 화면 비율에 맞춰 왼쪽(한자) 칸을 조금 넓게 */
-        grid-template-columns: 1.35fr 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 36px;
       }
     }
@@ -847,27 +846,6 @@
       width: 100%;
       height: auto;
       display: block;
-    }
-    @media (min-width: 820px) {
-      /* PC: 두 카드의 프레임 높이를 1:1로 맞추고 이미지는 잘리지 않게 중앙 배치 */
-      .bonus-col {
-        height: 100%;
-      }
-      .shot-frame {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #F8FAFC;
-        padding: 14px;
-      }
-      .shot-frame img {
-        max-height: 380px;
-        width: auto;
-        max-width: 100%;
-        height: auto;
-        border-radius: 10px;
-      }
     }
 
     /* FAQ 아코디언 */
