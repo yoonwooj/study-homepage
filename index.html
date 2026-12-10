@@ -261,6 +261,10 @@
       flex-shrink: 0;
       min-width: 0;
     }
+    .logo-pic {
+      display: block;
+      flex-shrink: 0;
+    }
     .brand-logo-img {
       display: block;
       height: 30px;
@@ -910,7 +914,10 @@
   <header class="header">
     <div class="header-inner">
       <a href="#" class="logo">
-        <img src="daily20-logo.png" alt="Daily20" class="brand-logo-img" width="473" height="140" />
+        <picture class="logo-pic">
+          <source srcset="daily20-logo-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="daily20-logo.png" alt="Daily20" class="brand-logo-img" width="473" height="140" />
+        </picture>
         <span class="logo-sub">매일 성장하는 공부 습관</span>
       </a>
       <!--
