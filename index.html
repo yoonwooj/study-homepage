@@ -1303,16 +1303,20 @@
     }
 
     /* #bonus 섹션의 하루한자·오늘의 영어명언 카드:
-       섹션이 화면에 들어오면 두 카드 모두 카드 안에서 아래까지 자동 스크롤 */
+       섹션이 화면에 들어오면 하루한자 카드가 먼저 끝까지 자동 스크롤된 뒤,
+       완료 후 오늘의 영어명언 카드가 이어서 아래까지 자동 스크롤 */
     (function () {
       const grid = document.querySelector('#bonus .bonus-grid');
       if (!grid) return;
-      const frames = Array.prototype.slice.call(grid.querySelectorAll('.hanja-scroll-frame, .quote-scroll-frame'));
+      const hanjaFrame = grid.querySelector('.hanja-scroll-frame');
+      const quoteFrame = grid.querySelector('.quote-scroll-frame');
+      const frames = [hanjaFrame, quoteFrame].filter(Boolean);
       if (!frames.length) return;
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let rafId = 0;
       let startTimer = 0;
+      let nextTimer = 0;
       let animating = false;
       let entered = false;
 
@@ -1326,23 +1330,28 @@
         animating = false;
         if (rafId) cancelAnimationFrame(rafId);
         if (startTimer) clearTimeout(startTimer);
+        if (nextTimer) clearTimeout(nextTimer);
         rafId = 0;
         startTimer = 0;
+        nextTimer = 0;
       }
       function resetScroll() {
         frames.forEach(function (el) { el.scrollTop = 0; });
       }
-      function scrollDown(duration) {
-        const targets = frames.map(function (el) {
-          return { el: el, from: el.scrollTop, to: maxScroll(el) };
-        });
-        if (reduceMotion.matches) {
-          targets.forEach(function (t) { t.el.scrollTop = t.to; });
-          animating = false;
+      function animateElement(el, duration, onDone) {
+        if (!el) {
+          if (onDone) onDone();
           return;
         }
-        if (!targets.some(function (t) { return t.to - t.from >= 1; })) {
-          animating = false;
+        const from = el.scrollTop;
+        const to = maxScroll(el);
+        if (reduceMotion.matches) {
+          el.scrollTop = to;
+          if (onDone) onDone();
+          return;
+        }
+        if (to - from < 1) {
+          if (onDone) onDone();
           return;
         }
         const started = performance.now();
@@ -1351,15 +1360,32 @@
           if (!animating) return;
           const p = Math.min(1, (now - started) / duration);
           const e = easeInOut(p);
-          targets.forEach(function (t) { t.el.scrollTop = t.from + (t.to - t.from) * e; });
+          el.scrollTop = from + (to - from) * e;
           if (p < 1) {
             rafId = requestAnimationFrame(step);
           } else {
-            animating = false;
             rafId = 0;
+            if (onDone) onDone();
           }
         }
         rafId = requestAnimationFrame(step);
+      }
+      function runSequence() {
+        if (reduceMotion.matches) {
+          frames.forEach(function (el) { el.scrollTop = maxScroll(el); });
+          animating = false;
+          return;
+        }
+        animateElement(hanjaFrame, 2800, function () {
+          if (!animating && hanjaFrame && maxScroll(hanjaFrame) - hanjaFrame.scrollTop >= 1) return;
+          nextTimer = setTimeout(function () {
+            nextTimer = 0;
+            if (!entered) return;
+            animateElement(quoteFrame, 2800, function () {
+              animating = false;
+            });
+          }, 250);
+        });
       }
 
       if ('IntersectionObserver' in window) {
@@ -1372,10 +1398,10 @@
               resetScroll();
               startTimer = setTimeout(function () {
                 startTimer = 0;
-                requestAnimationFrame(function () { scrollDown(3000); });
+                requestAnimationFrame(runSequence);
               }, 350);
             } else {
-              // 섹션을 완전히 벗어나면 리셋해, 다시 들어올 때 처음부터 재생한다
+              // 섹션을 완전히 벗어나면 리셋해, 다시 들어올 때 한자→명언 순으로 처음부터 재생한다
               entered = false;
               stopAuto();
               resetScroll();
@@ -1385,7 +1411,7 @@
         io.observe(grid);
       }
 
-      // 사용자가 직접 스크롤하면 진행 중인 자동 스크롤을 즉시 멈춘다
+      // 사용자가 직접 스크롤하면 진행 중인 자동 스크롤(대기 타이머 포함)을 즉시 멈춘다
       ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
         frames.forEach(function (el) {
           el.addEventListener(type, stopAuto, { passive: true });
