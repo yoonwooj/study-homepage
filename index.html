@@ -832,8 +832,10 @@
       height: auto;
       display: block;
     }
-    /* 하루한자 카드: 영어명언 카드와 같은 높이를 쓰고, 넘치는 이미지는 카드 안에서 스크롤 */
-    .hanja-scroll-frame {
+    /* 하루한자·영어명언 카드: 두 카드를 같은 높이로 맞추고, 넘치는 실제 화면은 카드 안에서만 스크롤 */
+    .hanja-scroll-frame,
+    .quote-scroll-frame {
+      height: 380px;
       overflow-y: auto;
       overflow-x: hidden;
       overscroll-behavior: contain;
@@ -842,11 +844,14 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
-    /* 스크립트 실행 전에는 영어명언 카드와 같은 비율로 높이를 미리 잡아 레이아웃이 흔들리지 않게 한다 */
-    .hanja-scroll-frame:not([style*="height"]) {
-      aspect-ratio: 904 / 680;
+    @media (max-width: 819px) {
+      .hanja-scroll-frame,
+      .quote-scroll-frame {
+        height: 320px;
+      }
     }
-    .hanja-scroll-frame::-webkit-scrollbar {
+    .hanja-scroll-frame::-webkit-scrollbar,
+    .quote-scroll-frame::-webkit-scrollbar {
       display: none;
       width: 0;
       height: 0;
@@ -1157,9 +1162,9 @@
         <div class="bonus-col">
           <div class="bonus-text">
             <h3>오늘의 영어명언</h3>
-            <p>매일 새로운 영어 명언을 원어민 음성으로 듣고 속도 조절·반복 재생하며 자연스럽게 익혀요.</p>
+            <p>매일 새로운 영어명언을 원어민 음성으로 듣고, 단어 발음·단어 퍼즐·따라 말하기 녹음으로 익혀요. 마음에 든 명언은 저장해 둬요.</p>
           </div>
-          <div class="shot-frame quote-frame">
+          <div class="shot-frame quote-scroll-frame">
             <img src="quote-real.png" alt="오늘의 영어명언 실제 화면" />
           </div>
         </div>
@@ -1297,62 +1302,22 @@
       btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
-    /* 하루한자 카드: 오늘의 영어명언 카드와 높이를 1px 이내로 맞추고,
-       #bonus 섹션이 화면에 들어오면 카드 안에서 부드럽게 아래까지 자동 스크롤 */
+    /* #bonus 섹션의 하루한자·오늘의 영어명언 카드:
+       섹션이 화면에 들어오면 두 카드 모두 카드 안에서 아래까지 자동 스크롤 */
     (function () {
-      const hanjaFrame = document.querySelector('#bonus .hanja-scroll-frame');
-      const quoteFrame = document.querySelector('#bonus .quote-frame');
-      if (!hanjaFrame || !quoteFrame) return;
+      const grid = document.querySelector('#bonus .bonus-grid');
+      if (!grid) return;
+      const frames = Array.prototype.slice.call(grid.querySelectorAll('.hanja-scroll-frame, .quote-scroll-frame'));
+      if (!frames.length) return;
 
-      const quoteImg = quoteFrame.querySelector('img');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      /* 1) 높이 맞춤 ------------------------------------------------------ */
-      function syncHeight() {
-        let h = quoteFrame.getBoundingClientRect().height;
-        if (quoteImg && (!quoteImg.complete || !quoteImg.naturalHeight)) {
-          // 이미지가 아직 로드되지 않았으면 이미지 원본 비율로 계산해 둔다
-          const w = quoteFrame.getBoundingClientRect().width;
-          const nw = quoteImg.naturalWidth || 904;
-          const nh = quoteImg.naturalHeight || 680;
-          if (w > 0) h = w * (nh / nw);
-        }
-        if (!h || h < 1) return;
-        const current = parseFloat(hanjaFrame.style.height) || 0;
-        if (Math.abs(current - h) < 0.02) return;
-        hanjaFrame.style.height = h.toFixed(2) + 'px';
-      }
-
-      syncHeight();
-      window.addEventListener('load', syncHeight);
-      window.addEventListener('pageshow', syncHeight);
-      if (quoteImg) {
-        quoteImg.addEventListener('load', syncHeight);
-        if (quoteImg.complete) syncHeight();
-      }
-      if (window.ResizeObserver) {
-        new ResizeObserver(syncHeight).observe(quoteFrame);
-      }
-      let resizeTimer = 0;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(syncHeight, 80);
-      });
-      window.addEventListener('orientationchange', function () {
-        setTimeout(syncHeight, 150);
-      });
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncHeight).catch(function () {});
-      }
-
-      /* 2) 자동 내부 스크롤 ------------------------------------------------ */
       let rafId = 0;
       let startTimer = 0;
       let animating = false;
       let entered = false;
 
-      function maxScroll() {
-        return Math.max(0, hanjaFrame.scrollHeight - hanjaFrame.clientHeight);
+      function maxScroll(el) {
+        return Math.max(0, el.scrollHeight - el.clientHeight);
       }
       function easeInOut(t) {
         return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -1364,24 +1329,29 @@
         rafId = 0;
         startTimer = 0;
       }
+      function resetScroll() {
+        frames.forEach(function (el) { el.scrollTop = 0; });
+      }
       function scrollDown(duration) {
-        const from = hanjaFrame.scrollTop;
-        const to = maxScroll();
-        animating = true;
+        const targets = frames.map(function (el) {
+          return { el: el, from: el.scrollTop, to: maxScroll(el) };
+        });
         if (reduceMotion.matches) {
-          hanjaFrame.scrollTop = to;
+          targets.forEach(function (t) { t.el.scrollTop = t.to; });
           animating = false;
           return;
         }
-        if (to - from < 1) {
+        if (!targets.some(function (t) { return t.to - t.from >= 1; })) {
           animating = false;
           return;
         }
         const started = performance.now();
+        animating = true;
         function step(now) {
           if (!animating) return;
           const p = Math.min(1, (now - started) / duration);
-          hanjaFrame.scrollTop = from + (to - from) * easeInOut(p);
+          const e = easeInOut(p);
+          targets.forEach(function (t) { t.el.scrollTop = t.from + (t.to - t.from) * e; });
           if (p < 1) {
             rafId = requestAnimationFrame(step);
           } else {
@@ -1396,10 +1366,10 @@
         const io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              if (entry.intersectionRatio < 0.4 || entered) return;
+              if (entry.intersectionRatio < 0.25 || entered) return;
               entered = true;
               stopAuto();
-              hanjaFrame.scrollTop = 0;
+              resetScroll();
               startTimer = setTimeout(function () {
                 startTimer = 0;
                 requestAnimationFrame(function () { scrollDown(3000); });
@@ -1408,18 +1378,18 @@
               // 섹션을 완전히 벗어나면 리셋해, 다시 들어올 때 처음부터 재생한다
               entered = false;
               stopAuto();
-              hanjaFrame.scrollTop = 0;
+              resetScroll();
             }
           });
-        }, { threshold: [0, 0.4, 0.6, 0.9, 1] });
-        io.observe(hanjaFrame);
+        }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+        io.observe(grid);
       }
 
       // 사용자가 직접 스크롤하면 진행 중인 자동 스크롤을 즉시 멈춘다
       ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
-        hanjaFrame.addEventListener(type, function () {
-          stopAuto();
-        }, { passive: true });
+        frames.forEach(function (el) {
+          el.addEventListener(type, stopAuto, { passive: true });
+        });
       });
     })();
   </script>
