@@ -832,6 +832,33 @@
       height: auto;
       display: block;
     }
+    /* 하루한자 카드: 영어명언 카드와 같은 높이를 쓰고, 넘치는 이미지는 카드 안에서 스크롤 */
+    .hanja-scroll-frame {
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(25, 31, 40, 0.22) transparent;
+    }
+    /* 스크립트 실행 전에는 영어명언 카드와 같은 비율로 높이를 미리 잡아 레이아웃이 흔들리지 않게 한다 */
+    .hanja-scroll-frame:not([style*="height"]) {
+      aspect-ratio: 904 / 680;
+    }
+    .hanja-scroll-frame::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .hanja-scroll-frame::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .hanja-scroll-frame::-webkit-scrollbar-thumb {
+      background: rgba(25, 31, 40, 0.18);
+      border-radius: 3px;
+    }
+    .hanja-scroll-frame::-webkit-scrollbar-thumb:hover {
+      background: rgba(25, 31, 40, 0.32);
+    }
 
     /* FAQ 아코디언 */
     .faq-list {
@@ -1130,7 +1157,7 @@
             <h3>하루한자</h3>
             <p>교과서 문해력의 바탕이 되는 한자급수 6·7·8급 빈출 한자를 매일 한 글자씩 획순대로 쓰고 익혀요.</p>
           </div>
-          <div class="shot-frame">
+          <div class="shot-frame hanja-scroll-frame">
             <img src="hanja-real.png" alt="하루한자 실제 화면" />
           </div>
         </div>
@@ -1140,7 +1167,7 @@
             <h3>오늘의 영어명언</h3>
             <p>매일 새로운 영어 명언을 원어민 음성으로 듣고 속도 조절·반복 재생하며 자연스럽게 익혀요.</p>
           </div>
-          <div class="shot-frame">
+          <div class="shot-frame quote-frame">
             <img src="quote-real.png" alt="오늘의 영어명언 실제 화면" />
           </div>
         </div>
@@ -1277,6 +1304,132 @@
       const isOpen = item.classList.toggle('open');
       btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
+
+    /* 하루한자 카드: 오늘의 영어명언 카드와 높이를 1px 이내로 맞추고,
+       #bonus 섹션이 화면에 들어오면 카드 안에서 부드럽게 아래까지 자동 스크롤 */
+    (function () {
+      const hanjaFrame = document.querySelector('#bonus .hanja-scroll-frame');
+      const quoteFrame = document.querySelector('#bonus .quote-frame');
+      if (!hanjaFrame || !quoteFrame) return;
+
+      const quoteImg = quoteFrame.querySelector('img');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      /* 1) 높이 맞춤 ------------------------------------------------------ */
+      function syncHeight() {
+        let h = quoteFrame.getBoundingClientRect().height;
+        if (quoteImg && (!quoteImg.complete || !quoteImg.naturalHeight)) {
+          // 이미지가 아직 로드되지 않았으면 이미지 원본 비율로 계산해 둔다
+          const w = quoteFrame.getBoundingClientRect().width;
+          const nw = quoteImg.naturalWidth || 904;
+          const nh = quoteImg.naturalHeight || 680;
+          if (w > 0) h = w * (nh / nw);
+        }
+        if (!h || h < 1) return;
+        const current = parseFloat(hanjaFrame.style.height) || 0;
+        if (Math.abs(current - h) < 0.02) return;
+        hanjaFrame.style.height = h.toFixed(2) + 'px';
+      }
+
+      syncHeight();
+      window.addEventListener('load', syncHeight);
+      window.addEventListener('pageshow', syncHeight);
+      if (quoteImg) {
+        quoteImg.addEventListener('load', syncHeight);
+        if (quoteImg.complete) syncHeight();
+      }
+      if (window.ResizeObserver) {
+        new ResizeObserver(syncHeight).observe(quoteFrame);
+      }
+      let resizeTimer = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(syncHeight, 80);
+      });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(syncHeight, 150);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncHeight).catch(function () {});
+      }
+
+      /* 2) 자동 내부 스크롤 ------------------------------------------------ */
+      let rafId = 0;
+      let startTimer = 0;
+      let animating = false;
+      let entered = false;
+
+      function maxScroll() {
+        return Math.max(0, hanjaFrame.scrollHeight - hanjaFrame.clientHeight);
+      }
+      function easeInOut(t) {
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+      function stopAuto() {
+        animating = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (startTimer) clearTimeout(startTimer);
+        rafId = 0;
+        startTimer = 0;
+      }
+      function scrollDown(duration) {
+        const from = hanjaFrame.scrollTop;
+        const to = maxScroll();
+        animating = true;
+        if (reduceMotion.matches) {
+          hanjaFrame.scrollTop = to;
+          animating = false;
+          return;
+        }
+        if (to - from < 1) {
+          animating = false;
+          return;
+        }
+        const started = performance.now();
+        function step(now) {
+          if (!animating) return;
+          const p = Math.min(1, (now - started) / duration);
+          hanjaFrame.scrollTop = from + (to - from) * easeInOut(p);
+          if (p < 1) {
+            rafId = requestAnimationFrame(step);
+          } else {
+            animating = false;
+            rafId = 0;
+          }
+        }
+        rafId = requestAnimationFrame(step);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              if (entry.intersectionRatio < 0.4 || entered) return;
+              entered = true;
+              stopAuto();
+              hanjaFrame.scrollTop = 0;
+              startTimer = setTimeout(function () {
+                startTimer = 0;
+                requestAnimationFrame(function () { scrollDown(3000); });
+              }, 350);
+            } else {
+              // 섹션을 완전히 벗어나면 리셋해, 다시 들어올 때 처음부터 재생한다
+              entered = false;
+              stopAuto();
+              hanjaFrame.scrollTop = 0;
+            }
+          });
+        }, { threshold: [0, 0.4, 0.6, 0.9, 1] });
+        io.observe(hanjaFrame);
+      }
+
+      // 사용자가 직접 스크롤하면 진행 중인 자동 스크롤을 즉시 멈춘다
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
+        hanjaFrame.addEventListener(type, function () {
+          stopAuto();
+        }, { passive: true });
+      });
+    })();
   </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ba909ce442d84cccad31993db06faffd"}'></script>
