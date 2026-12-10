@@ -838,26 +838,18 @@
       overflow-x: hidden;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(25, 31, 40, 0.22) transparent;
+      /* 스크롤바는 보이지 않게 (자동/마우스/터치 스크롤은 그대로 동작) */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
     /* 스크립트 실행 전에는 영어명언 카드와 같은 비율로 높이를 미리 잡아 레이아웃이 흔들리지 않게 한다 */
     .hanja-scroll-frame:not([style*="height"]) {
       aspect-ratio: 904 / 680;
     }
     .hanja-scroll-frame::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .hanja-scroll-frame::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .hanja-scroll-frame::-webkit-scrollbar-thumb {
-      background: rgba(25, 31, 40, 0.18);
-      border-radius: 3px;
-    }
-    .hanja-scroll-frame::-webkit-scrollbar-thumb:hover {
-      background: rgba(25, 31, 40, 0.32);
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     /* FAQ 아코디언 */
