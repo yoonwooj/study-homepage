@@ -261,41 +261,14 @@
       flex-shrink: 0;
       min-width: 0;
     }
-    .logo-name {
-      position: relative;
-      z-index: 2;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-      line-height: 1;
-      white-space: nowrap;
-      text-shadow: 0 0 2px var(--bg);
-    }
-    .logo-badge {
-      position: relative;
-      z-index: 1;
-      margin-left: -8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--green);
-      color: #fff;
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      padding: 5px 10px 5px 13px;
-      border-radius: 999px;
+    .brand-logo-img {
+      display: block;
+      height: 30px;
+      width: auto;
       flex-shrink: 0;
     }
-    .logo-spark {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      width: 14px;
-      height: 14px;
-      pointer-events: none;
+    @media (min-width: 768px) {
+      .brand-logo-img { height: 34px; }
     }
     .logo-sub {
       display: inline;
@@ -937,13 +910,7 @@
   <header class="header">
     <div class="header-inner">
       <a href="#" class="logo">
-        <span class="logo-name">Daily</span>
-        <span class="logo-badge">
-          20
-          <svg class="logo-spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="#FFD43B"/>
-          </svg>
-        </span>
+        <img src="daily20-logo.png" alt="Daily20" class="brand-logo-img" width="473" height="140" />
         <span class="logo-sub">매일 성장하는 공부 습관</span>
       </a>
       <!--
