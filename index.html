@@ -448,13 +448,23 @@
       line-height: 1.1;
     }
     .cute-bubble.left { top: -24px; left: 4px; color: var(--ink-2); transform: rotate(-2deg); }
-    .cute-bubble.right { top: 14%; right: 4px; color: var(--green); transform: rotate(2deg); }
+    .cute-bubble.right {
+      top: auto;
+      bottom: calc(100% + 6px);
+      right: 0;
+      align-items: flex-end;
+      color: var(--green);
+      transform: rotate(2deg);
+      pointer-events: none;
+    }
+    .cute-bubble.right .cute-arrow { margin-right: 4px; transform: rotate(-42deg); }
     .cute-arrow { width: 18px; height: 11px; opacity: 0.7; }
     @media (min-width: 820px) {
       .cute-bubble { font-size: 19px; }
       .cute-arrow { width: 20px; height: 12px; }
       .cute-bubble.left { top: -30px; left: 28px; }
-      .cute-bubble.right { top: 68px; right: 20px; }
+      .cute-bubble.right { bottom: calc(100% + 8px); right: 4px; }
+      .cute-bubble.right .cute-arrow { margin-right: 8px; }
     }
     .cute-bubble-bottom {
       margin-top: 18px;
@@ -1015,13 +1025,6 @@
             <path d="M25 7 L31 10 L27 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <div class="cute-bubble right">
-          <span>👋 친구 기다리면서~</span>
-          <svg class="cute-arrow" viewBox="0 0 36 20" fill="none">
-            <path d="M30 4 C22 14, 12 14, 6 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M11 7 L5 10 L9 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
       </div>
       <div class="device-showcase">
         <div class="dev-frame dev-pc">
@@ -1032,6 +1035,13 @@
         </div>
         <div class="dev-frame dev-mobile">
           <img src="device-mobile.png" alt="모바일 과목 선택 화면" />
+          <div class="cute-bubble right">
+            <span>👋 친구 기다리면서~</span>
+            <svg class="cute-arrow" viewBox="0 0 36 20" fill="none">
+              <path d="M30 4 C22 14, 12 14, 6 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M11 7 L5 10 L9 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
       </div>
       <div class="cute-bubble-bottom">
