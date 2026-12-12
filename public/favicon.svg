@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="데일리20">
-  <title>데일리20 (Daily20)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Step20">
+  <title>Step20</title>
   <rect width="64" height="64" rx="15" fill="#00B862"/>
   <g fill="#FFFFFF" transform="translate(8.35 45.59) scale(0.03753 -0.03753)">
     <path d="M188 215Q262 278 304.5 319.0Q347 360 375.0 403.0Q403 446 403 486Q403 542 371.0 578.0Q339 614 289 614Q249 614 212.0 588.5Q175 563 157 522L46 572Q77 643 145.5 688.0Q214 733 289 733Q360 733 415.0 701.5Q470 670 501.0 614.0Q532 558 532 486Q532 415 493.0 350.0Q454 285 400.0 233.5Q346 182 256 108H543V-4H78L68 108Q92 131 125.0 160.0Q158 189 188 215Z"/>
