@@ -963,6 +963,32 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 0;
+      width: 100%;
+      margin-top: 2px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .footer-legal a {
+      color: var(--ink-3);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-legal a:hover,
+    .footer-legal a:focus-visible {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-legal .sep {
+      margin: 0 10px;
+      color: var(--line-strong);
+    }
   </style>
 </head>
 <body>
@@ -1309,6 +1335,11 @@
     <footer class="footer">
       <div><strong>Step20</strong> · 초등학생을 위한 매일 학습 · 월 5,900원</div>
       <div>언제 어디서나 · 국어·사회·과학 · 하루한자 · 매일의 한마디</div>
+      <nav class="footer-legal" aria-label="약관 및 정책">
+        <a href="https://study.yoonwooj.workers.dev/terms" target="_blank" rel="noopener noreferrer">이용약관</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="https://study.yoonwooj.workers.dev/privacy" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>
+      </nav>
     </footer>
   </div>
 
