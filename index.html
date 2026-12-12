@@ -183,6 +183,13 @@
       font-style: normal;
       font-display: swap;
     }
+    @font-face {
+      font-family: 'Gaegu';
+      src: url('Gaegu-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
 
     :root {
       --bg: #FFFFFF;
@@ -509,7 +516,7 @@
       border-radius: 7px;
       background: #fff;
     }
-    .dev-pc { width: 48%; z-index: 1; padding: 14px 5px 5px; margin-right: -24px; }
+    .dev-pc { width: 54%; z-index: 1; padding: 14px 5px 5px; margin-right: -44px; }
     .dev-pc::before {
       content: '● ● ●';
       position: absolute;
@@ -519,13 +526,13 @@
       letter-spacing: 2px;
       color: #6B7684;
     }
-    .dev-tablet { width: 34%; z-index: 2; padding: 5px 4px; margin-right: -20px; }
-    .dev-mobile { width: 12%; z-index: 3; border-radius: 14px; padding: 6px 4px; }
+    .dev-tablet { width: 35%; z-index: 2; padding: 5px 4px; margin-right: -28px; }
+    .dev-mobile { width: 11.5%; z-index: 3; border-radius: 14px; padding: 6px 4px; }
     @media (max-width: 600px) {
       .device-showcase { margin-top: 24px; width: calc(100% + 16px); margin-left: -8px; }
-      .dev-pc { width: 48%; margin-right: -14px; padding: 11px 3px 3px; border-radius: 8px; }
-      .dev-tablet { width: 35%; margin-right: -12px; padding: 4px; border-radius: 8px; }
-      .dev-mobile { width: 13%; padding: 4px 3px; border-radius: 10px; }
+      .dev-pc { width: 50%; margin-right: -20px; padding: 11px 3px 3px; border-radius: 8px; }
+      .dev-tablet { width: 36%; margin-right: -18px; padding: 4px; border-radius: 8px; }
+      .dev-mobile { width: 11%; padding: 4px 3px; border-radius: 10px; }
       .dev-frame img { border-radius: 5px; }
     }
 
@@ -1031,7 +1038,7 @@
           <img src="device-pc.png" alt="PC 과학 문제풀이 화면" />
         </div>
         <div class="dev-frame dev-tablet">
-          <img src="device-tablet.png" alt="태블릿 사회 학습 화면" />
+          <img src="device-tablet.png" alt="태블릿 사회 오답노트 화면" />
         </div>
         <div class="dev-frame dev-mobile">
           <img src="device-mobile.png" alt="모바일 과목 선택 화면" />
