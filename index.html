@@ -129,6 +129,14 @@
           },
           {
             "@type": "Question",
+            "name": "환불이나 해지는 어떻게 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "결제일로부터 7일 이내에 유료 콘텐츠를 전혀 이용하지 않았다면 결제 금액 전액을 환불받을 수 있어요. 그 이후에 해지하시면 이용한 기간의 요금을 일할 계산해 공제한 뒤 남은 금액을 위약금 없이 환불해 드립니다. 자동 결제(정기결제)나 별도 약정은 없으며, 자세한 기준은 이용약관에서 확인하실 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "일정 시간이 지나면 로그아웃이 되나요? 아이디·비밀번호를 잊어버렸어요.",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -197,6 +205,7 @@
       --ink: #191F28;
       --ink-2: #4E5968;
       --ink-3: #8B95A1;
+      --ink-mute: #8B95A1;
       --green: #00B862;
       --green-hover: #00A055;
       --green-soft: #EBF9F2;
@@ -211,6 +220,7 @@
         --ink: #F2F4F6;
         --ink-2: #B0B8C1;
         --ink-3: #8B95A1;
+        --ink-mute: #8B95A1;
         --green: #00C46A;
         --green-hover: #00B05F;
         --green-soft: rgba(0, 196, 106, 0.14);
@@ -974,6 +984,12 @@
       color: var(--ink-2);
     }
     .faq-item.open .faq-a { display: block; }
+    .faq-a a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
 
     /* 하단 CTA */
     .bottom-cta {
@@ -1027,6 +1043,30 @@
     }
     .footer-legal .sep {
       margin: 0 10px;
+      color: var(--line-strong);
+    }
+    /* 사업자 정보 (사업자등록·통신판매업 신고 후 값 채움) */
+    .footer-biz {
+      width: 100%;
+      flex-basis: 100%;
+      margin: 2px 0 0;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--ink-mute);
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .footer-biz .biz-row {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .footer-biz .biz-item {
+      white-space: nowrap;
+    }
+    .footer-biz .sep {
+      margin: 0 8px;
       color: var(--line-strong);
     }
   </style>
@@ -1358,6 +1398,16 @@
 
         <div class="faq-item">
           <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 환불이나 해지는 어떻게 되나요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            결제일로부터 7일 이내에 유료 콘텐츠를 전혀 이용하지 않았다면 결제 금액 전액을 환불받을 수 있어요. 그 이후에 해지하시면 이용한 기간의 요금을 일할 계산해 공제한 뒤 남은 금액을 위약금 없이 환불해 드립니다. 자동 결제(정기결제)나 별도 약정은 없으며, 자세한 기준은 <a href="https://study.yoonwooj.workers.dev/terms" target="_blank" rel="noopener noreferrer">이용약관</a>에서 확인하실 수 있습니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
             <span>Q. 일정 시간이 지나면 로그아웃이 되나요? 아이디·비밀번호를 잊어버렸어요.</span>
             <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
@@ -1379,10 +1429,25 @@
     <footer class="footer">
       <div><strong>Step20</strong> · 초등 매일 20문제 · 월 5,900원</div>
       <div>언제 어디서나 · 국어·과학·사회 · 하루한자 · 매일의 한마디</div>
+      <div class="footer-biz">
+        <p class="biz-notice">정식 유료 서비스 오픈 시 사업자 정보 및 통신판매업 신고 정보가 공개됩니다.</p>
+        <!-- 사업자 정보 — 사업자등록·통신판매업 신고를 마친 뒤 각 값(상호·대표자·사업자등록번호·통신판매업신고·사업장 주소·문의 이메일)을 채우고 이 주석을 해제하세요. 값을 채운 뒤에는 위 안내 문구(.biz-notice)를 지웁니다.
+        <p class="biz-row">
+          <span class="biz-item">상호 : </span><span class="sep" aria-hidden="true">·</span>
+          <span class="biz-item">대표자 : </span><span class="sep" aria-hidden="true">·</span>
+          <span class="biz-item">사업자등록번호 : </span><span class="sep" aria-hidden="true">·</span>
+          <span class="biz-item">통신판매업신고 : </span>
+        </p>
+        <p class="biz-row"><span class="biz-item">사업장 주소 : </span></p>
+        <p class="biz-row"><span class="biz-item">문의 이메일 : </span></p>
+        -->
+      </div>
       <nav class="footer-legal" aria-label="약관 및 정책">
         <a href="https://study.yoonwooj.workers.dev/terms" target="_blank" rel="noopener noreferrer">이용약관</a>
         <span class="sep" aria-hidden="true">|</span>
         <a href="https://study.yoonwooj.workers.dev/privacy" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="https://study.yoonwooj.workers.dev/terms" target="_blank" rel="noopener noreferrer">환불정책</a>
       </nav>
     </footer>
   </div>
