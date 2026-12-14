@@ -481,6 +481,32 @@
       .cute-bubble.right { bottom: calc(100% + 38px); right: 4px; }
       .cute-bubble.right .cute-arrow { margin-right: 8px; }
     }
+    .cute-bubble-pc-row {
+      display: flex;
+      justify-content: flex-start;
+      padding-left: 12px;
+      margin-top: 6px;
+    }
+    .cute-bubble-pc {
+      position: static;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      color: var(--green);
+      transform: rotate(-2deg);
+      transform-origin: bottom left;
+      max-width: 100%;
+    }
+    .cute-bubble-pc .cute-arrow-up { width: 15px; height: 26px; opacity: 0.75; }
+    @media (min-width: 820px) {
+      .cute-bubble-pc-row { padding-left: 30px; margin-top: 10px; }
+      .cute-bubble-pc .cute-arrow-up { width: 18px; height: 32px; }
+    }
+    @media (max-width: 380px) {
+      .cute-bubble-pc { font-size: 14px; }
+      .cute-bubble-pc-row { padding-left: 4px; }
+    }
     .cute-bubble-bottom {
       margin-top: 18px;
       display: flex;
@@ -1159,6 +1185,15 @@
               <path d="M11 7 L5 10 L9 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
+        </div>
+      </div>
+      <div class="cute-bubble-pc-row">
+        <div class="cute-bubble cute-bubble-pc">
+          <svg class="cute-arrow-up" viewBox="0 0 22 44" fill="none" aria-hidden="true" focusable="false">
+            <path d="M6 41 C6 26, 7 16, 11 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M4 15 L11 6 L18 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>📚 이제 문제집 사러 안 가도 돼요~</span>
         </div>
       </div>
       <div class="cute-bubble-bottom">
