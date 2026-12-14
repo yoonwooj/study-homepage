@@ -142,6 +142,14 @@
               "@type": "Answer",
               "text": "안전을 위해 30분 동안 이용 기록이 없으면 자동으로 로그아웃되며, 다시 로그인하면 이어서 학습할 수 있어요. 아이디나 비밀번호를 잊으셨다면 로그인 화면 아래의 '아이디 찾기' 또는 '비밀번호 찾기'를 이용해 주세요."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "어떤 기기와 OS 버전에서 이용할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "최근 5~6년 내 출시된 스마트폰, 태블릿, PC라면 별도 앱 설치 없이 웹 브라우저로 바로 이용하실 수 있어요. Windows는 Windows 10 이상(Chrome·Edge), Mac/iPad/iPhone은 macOS 12(Monterey)·iOS 15.4 이상(Safari·Chrome), 안드로이드는 Android 8.0(Oreo) 이상(Chrome·삼성 인터넷 19 이상)을 지원하며, Internet Explorer(IE)는 지원하지 않습니다."
+            }
           }
         ]
       }
@@ -1028,6 +1036,32 @@
       text-decoration: underline;
       text-underline-offset: 2px;
     }
+    .faq-a .faq-spec {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: 14px;
+      row-gap: 5px;
+      margin: 12px 0 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .faq-a .faq-spec dt {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .faq-a .faq-spec dd { margin: 0; }
+    .faq-a .faq-spec-note {
+      margin: 9px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-3);
+    }
+    @media (max-width: 560px) {
+      .faq-a .faq-spec {
+        grid-template-columns: 1fr;
+        row-gap: 1px;
+      }
+      .faq-a .faq-spec dd { margin: 0 0 7px; }
+    }
 
     /* 하단 CTA */
     .bottom-cta {
@@ -1470,6 +1504,25 @@
           </button>
           <div class="faq-a">
             안전을 위해 30분 동안 이용 기록이 없으면 자동으로 로그아웃되며, 다시 로그인하면 이어서 학습할 수 있어요. 아이디나 비밀번호를 잊으셨다면 로그인 화면 아래의 '아이디 찾기' 또는 '비밀번호 찾기'를 이용해 주세요.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+            <span>Q. 어떤 기기와 OS 버전에서 이용할 수 있나요?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            최근 5~6년 내 출시된 스마트폰, 태블릿, PC라면 별도 앱 설치 없이 웹 브라우저로 바로 이용하실 수 있어요.
+            <dl class="faq-spec">
+              <dt>Windows</dt>
+              <dd>Windows 10 이상 (Chrome · Edge)</dd>
+              <dt>Mac / iPad / iPhone</dt>
+              <dd>macOS 12(Monterey) · iOS 15.4 이상 (Safari · Chrome)</dd>
+              <dt>안드로이드</dt>
+              <dd>Android 8.0(Oreo) 이상 (Chrome · 삼성 인터넷 19 이상)</dd>
+            </dl>
+            <p class="faq-spec-note">Internet Explorer(IE)는 지원하지 않습니다.</p>
           </div>
         </div>
       </div>
