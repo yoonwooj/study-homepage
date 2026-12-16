@@ -219,7 +219,7 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 .hero-meta span { display: block; }
 .hero-meta span::first-letter { color: var(--green); font-weight: 800; }
 
-/* 기기 쇼케이스 — 실제 기기 느낌의 프레임 (겹침 없이 나란히) */
+/* 기기 쇼케이스 — 실제 기기 느낌의 프레임 (PC 뒤 → 태블릿 중간 → 모바일 앞, 살짝 겹침) */
 .device-stage {
   position: relative;
   width: 100%;
@@ -233,8 +233,8 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   margin: 0;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: center;
+  gap: 0;
 }
 .dev-frame {
   background: #14171C;
@@ -251,10 +251,10 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 
 /* 노트북(맥북 느낌): 얇은 베젤 + 노치·카메라 + 알루미늄 하판 */
 .dev-pc {
-  width: 59.5%;
+  width: 56%;
   z-index: 1;
   padding: 10px 9px 9px;
-  margin: 0 0 13px;
+  margin: 0 -5.5% 13px 0;
   border-radius: 13px 13px 4px 4px;
   background: linear-gradient(180deg, #1E2229 0%, #0E1014 100%);
   box-shadow:
@@ -318,10 +318,10 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 
 /* 태블릿(아이패드 느낌): 균일하고 얇은 베젤 + 둥근 모서리 + 전면 카메라 */
 .dev-tablet {
-  width: 26.5%;
+  width: 35.5%;
   z-index: 2;
   padding: 7px;
-  margin: 0;
+  margin: 0 -3.25% 0 0;
   border-radius: 19px;
   background: linear-gradient(160deg, #2A2F37 0%, #14171C 48%, #0A0C0F 100%);
   box-shadow:
@@ -346,7 +346,7 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 
 /* 모바일(아이폰 느낌): 얇은 베젤 + 다이나믹 아일랜드 + 홈 인디케이터 */
 .dev-mobile {
-  width: 9.5%;
+  width: 10.5%;
   z-index: 3;
   padding: 4px;
   margin: 0;
@@ -411,11 +411,11 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   font-size: 17px;
   letter-spacing: -0.01em;
 }
-.cute-bubble.left { top: -34px; left: 8px; color: var(--green-deep); transform: rotate(-2deg); }
-.cute-bubble.right { bottom: calc(100% + 34px); right: 2px; color: var(--green); transform: rotate(2deg); font-size: 15px; }
+.cute-bubble.left { top: -34px; left: 26px; color: var(--green-deep); transform: rotate(-2deg); }
+.cute-bubble.right { bottom: calc(100% + 50px); right: 2px; color: var(--green); transform: rotate(2deg); font-size: 15px; }
 .cute-arrow { opacity: .55; }
 .cute-bubble-bottom-row {
-  padding: 0 2px 0 14px;
+  padding: 0 26px 0 26px;
   margin-top: 14px;
   align-items: flex-end;
 }
@@ -882,24 +882,24 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   .hero-meta { margin-top: 24px; gap: 8px 12px; font-size: 12.5px; max-width: none; }
   .hero-meta span:last-child { grid-column: 1 / -1; white-space: nowrap; }
   .device-stage { margin-top: 6px; }
-  .device-showcase { gap: 10px; }
-  .dev-pc { width: 59.5%; padding: 6px 5px 5px; margin-bottom: 8px; border-radius: 8px 8px 3px 3px; }
+  .device-showcase { gap: 0; }
+  .dev-pc { width: 56%; padding: 6px 5px 5px; margin: 0 -4.5% 8px 0; border-radius: 8px 8px 3px 3px; }
   .dev-pc::before { height: 8px; width: 12%; border-radius: 0 0 4px 4px; }
   .dev-pc .dev-cam { top: 2px; width: 2.5px; height: 2.5px; }
   .dev-pc img { border-radius: 3px; }
   .dev-base { left: 0; right: 0; bottom: -8px; height: 8px; border-radius: 1px 1px 6px 6px; }
   .dev-base::before { height: 3px; width: 14%; }
-  .dev-tablet { width: 23.5%; padding: 4px; border-radius: 11px; }
+  .dev-tablet { width: 34.5%; padding: 4px; margin-right: -3%; border-radius: 11px; }
   .dev-tablet img { border-radius: 7px; }
   .dev-tablet .dev-cam { top: 1px; width: 2px; height: 2px; }
-  .dev-mobile { width: 11%; padding: 3px; border-radius: 9px; }
+  .dev-mobile { width: 11.5%; padding: 3px; border-radius: 9px; }
   .dev-mobile img { border-radius: 6px; }
   .dev-mobile::before { left: -1.5px; width: 1.5px; }
   .dev-mobile::after { right: -1.5px; width: 1.5px; }
   .cute-bubble { font-size: 14px; }
-  .cute-bubble.left { top: -26px; left: 0; }
-  .cute-bubble.right { bottom: calc(100% + 64px); right: 4px; font-size: 13px; }
-  .cute-bubble-bottom-row { padding: 0 4px; margin-top: 10px; gap: 10px; align-items: flex-start; }
+  .cute-bubble.left { top: -26px; left: 8px; }
+  .cute-bubble.right { bottom: calc(100% + 42px); right: 4px; font-size: 13px; }
+  .cute-bubble-bottom-row { padding: 0 2px; margin-top: 10px; gap: 10px; align-items: flex-start; }
   .cute-bubble-pc { font-size: 14px; }
   .cute-bubble-devices { font-size: 13px; }
   .cute-arrow-up { height: 22px; }
