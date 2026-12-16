@@ -139,8 +139,8 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   border-bottom: 0;
   padding: 80px 32px 88px;
   display: grid;
-  grid-template-columns: minmax(0, 490px) minmax(0, 620px);
-  column-gap: 56px;
+  grid-template-columns: minmax(0, 470px) minmax(0, 800px);
+  column-gap: 44px;
   row-gap: 40px;
   align-items: center;
   justify-content: center;
@@ -219,50 +219,191 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 .hero-meta span { display: block; }
 .hero-meta span::first-letter { color: var(--green); font-weight: 800; }
 
-/* 기기 쇼케이스 (깔끔한 베젤) */
+/* 기기 쇼케이스 — 실제 기기 느낌의 프레임 (겹침 없이 나란히) */
 .device-stage {
   position: relative;
-  width: 108%;
+  width: 100%;
   max-width: none;
-  margin: 0 -8% 0 0;
+  margin: 0;
   padding: 0;
 }
-.device-showcase { max-width: none; }
+.device-showcase {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
 .dev-frame {
-  background: #191F28;
-  border: 1px solid rgba(255, 255, 255, .06);
-  box-shadow: 0 34px 64px -22px rgba(17, 24, 39, .32), 0 10px 22px rgba(17, 24, 39, .08);
+  background: #14171C;
+  border: 0;
+  box-shadow: none;
 }
-.dev-frame img { border-radius: 9px; }
+.dev-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  background: #FFFFFF;
+}
+
+/* 노트북(맥북 느낌): 얇은 베젤 + 노치·카메라 + 알루미늄 하판 */
 .dev-pc {
-  width: 57%;
+  width: 59.5%;
   z-index: 1;
-  padding: 19px 7px 7px;
-  border-radius: 16px;
-  margin-right: -112px;
+  padding: 10px 9px 9px;
+  margin: 0 0 13px;
+  border-radius: 13px 13px 4px 4px;
+  background: linear-gradient(180deg, #1E2229 0%, #0E1014 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    0 26px 46px -20px rgba(17, 24, 39, .34),
+    0 8px 16px rgba(17, 24, 39, .10);
 }
+.dev-pc img { border-radius: 5px; }
 .dev-pc::before {
-  content: '● ● ●';
-  top: 5px;
-  left: 11px;
-  font-size: 5.5px;
-  letter-spacing: 2.6px;
-  color: #6B7280;
-}
-.dev-tablet {
-  width: 35.5%;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11%;
+  height: 14px;
+  background: #07090C;
+  border-radius: 0 0 7px 7px;
+  font-size: 0;
+  letter-spacing: 0;
+  color: transparent;
   z-index: 2;
-  padding: 6px;
-  border-radius: 20px;
-  margin-right: -30px;
 }
-.dev-mobile {
-  width: 12.5%;
+.dev-pc .dev-cam {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6E8FB8 0%, #2A3A52 45%, #0B0E14 100%);
   z-index: 3;
-  padding: 6px 5px;
-  border-radius: 22px;
+  pointer-events: none;
 }
-.dev-frame img { display: block; }
+.dev-base {
+  position: absolute;
+  left: -1%;
+  right: -1%;
+  bottom: -13px;
+  height: 13px;
+  background: linear-gradient(180deg, #F4F5F7 0%, #DDE1E6 16%, #C2C8D0 46%, #9EA6B0 82%, #7F8793 100%);
+  border-radius: 1px 1px 9px 9px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 10px 16px -8px rgba(17, 24, 39, .32);
+  pointer-events: none;
+}
+.dev-base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13%;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, rgba(96, 104, 115, .72), rgba(140, 148, 158, .30));
+}
+
+/* 태블릿(아이패드 느낌): 균일하고 얇은 베젤 + 둥근 모서리 + 전면 카메라 */
+.dev-tablet {
+  width: 26.5%;
+  z-index: 2;
+  padding: 7px;
+  margin: 0;
+  border-radius: 19px;
+  background: linear-gradient(160deg, #2A2F37 0%, #14171C 48%, #0A0C0F 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    0 22px 40px -16px rgba(17, 24, 39, .34),
+    0 6px 14px rgba(17, 24, 39, .08);
+}
+.dev-tablet img { border-radius: 12px; }
+.dev-tablet .dev-cam {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6E8FB8 0%, #2A3A52 45%, #0B0E14 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 모바일(아이폰 느낌): 얇은 베젤 + 다이나믹 아일랜드 + 홈 인디케이터 */
+.dev-mobile {
+  width: 9.5%;
+  z-index: 3;
+  padding: 4px;
+  margin: 0;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #2C3138 0%, #15181D 50%, #080A0D 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    0 20px 34px -14px rgba(17, 24, 39, .36),
+    0 5px 12px rgba(17, 24, 39, .10);
+}
+.dev-mobile img { border-radius: 10px; }
+.dev-mobile::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 20%;
+  width: 2px;
+  height: 12%;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(180deg, #3C424B, #1B1F25);
+}
+.dev-mobile::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 26%;
+  width: 2px;
+  height: 16%;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #3C424B, #1B1F25);
+}
+.dev-island {
+  position: absolute;
+  top: 4.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: 3.4%;
+  border-radius: 999px;
+  background: #090B0E;
+  z-index: 4;
+  pointer-events: none;
+}
+.dev-home {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32%;
+  height: 1.25%;
+  min-height: 1.5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .55);
+  z-index: 4;
+  pointer-events: none;
+}
 
 .cute-bubble {
   font-family: 'Gaegu', 'Nanum Pen', cursive;
@@ -274,7 +415,7 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 .cute-bubble.right { bottom: calc(100% + 34px); right: 2px; color: var(--green); transform: rotate(2deg); font-size: 15px; }
 .cute-arrow { opacity: .55; }
 .cute-bubble-bottom-row {
-  padding: 0 58px 0 16px;
+  padding: 0 2px 0 14px;
   margin-top: 14px;
   align-items: flex-end;
 }
@@ -515,15 +656,15 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 .insight-row strong { color: var(--ink); font-weight: 600; }
 .report-caption { margin-top: 14px; color: var(--ink-3); font-weight: 500; }
 
-/* ---------- 실제 학교 시험과 같은 문제 유형 ---------- */
+/* ---------- 실제 학교 시험과 같은 문제 유형 (가운데 주관식·연꽃 삽화 강조) ---------- */
 .quiz-stack {
   max-width: 1120px;
   padding: 8px 0;
-  gap: 24px;
+  gap: 32px;
   align-items: center;
 }
 .quiz-card-shot {
-  width: calc((100% - 48px) / 3);
+  width: calc((100% - 64px) / 3);
   max-width: none;
   margin: 0 !important;
   background: #FFFFFF;
@@ -534,17 +675,27 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .quiz-card-shot img { border-radius: 14px; border: 1px solid #F1F3F5; }
+.quiz-card-shot.ox,
 .quiz-card-shot.choice {
-  transform: scale(1.06);
-  z-index: 4;
-  border-color: #D1FAE5;
-  box-shadow: 0 26px 56px -18px rgba(17, 24, 39, .20), 0 4px 12px rgba(17, 24, 39, .05);
+  z-index: 1;
+  transform: translateY(2px);
+  box-shadow: 0 18px 40px -18px rgba(17, 24, 39, .14), 0 4px 12px rgba(17, 24, 39, .04);
 }
-.quiz-card-shot.ox, .quiz-card-shot.short { transform: translateY(4px); }
-.quiz-card-shot.active {
+.quiz-card-shot.is-featured {
+  z-index: 4;
+  transform: scale(1.06);
   border-color: #A7F3D0;
+  box-shadow: 0 30px 60px -20px rgba(16, 185, 129, .28), 0 6px 16px rgba(17, 24, 39, .07);
+}
+.quiz-card-shot.active {
+  border-color: #6EE7B7;
   transform: translateY(-4px) scale(1.03);
   box-shadow: 0 26px 56px -16px rgba(16, 185, 129, .26), 0 4px 12px rgba(17, 24, 39, .05);
+}
+.quiz-card-shot.is-featured.active {
+  border-color: #6EE7B7;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 32px 64px -18px rgba(16, 185, 129, .32), 0 6px 16px rgba(17, 24, 39, .07);
 }
 
 /* ---------- 하루한자 & 오늘의 영어명언 ---------- */
@@ -704,7 +855,7 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 .footer-legal .sep { color: #D1D5DB; margin: 0 12px; }
 
 /* ---------- 반응형 ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .hero-band {
     grid-template-columns: minmax(0, 1fr);
     max-width: 720px;
@@ -731,6 +882,20 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   .hero-meta { margin-top: 24px; gap: 8px 12px; font-size: 12.5px; max-width: none; }
   .hero-meta span:last-child { grid-column: 1 / -1; white-space: nowrap; }
   .device-stage { margin-top: 6px; }
+  .device-showcase { gap: 10px; }
+  .dev-pc { width: 59.5%; padding: 6px 5px 5px; margin-bottom: 8px; border-radius: 8px 8px 3px 3px; }
+  .dev-pc::before { height: 8px; width: 12%; border-radius: 0 0 4px 4px; }
+  .dev-pc .dev-cam { top: 2px; width: 2.5px; height: 2.5px; }
+  .dev-pc img { border-radius: 3px; }
+  .dev-base { left: 0; right: 0; bottom: -8px; height: 8px; border-radius: 1px 1px 6px 6px; }
+  .dev-base::before { height: 3px; width: 14%; }
+  .dev-tablet { width: 23.5%; padding: 4px; border-radius: 11px; }
+  .dev-tablet img { border-radius: 7px; }
+  .dev-tablet .dev-cam { top: 1px; width: 2px; height: 2px; }
+  .dev-mobile { width: 11%; padding: 3px; border-radius: 9px; }
+  .dev-mobile img { border-radius: 6px; }
+  .dev-mobile::before { left: -1.5px; width: 1.5px; }
+  .dev-mobile::after { right: -1.5px; width: 1.5px; }
   .cute-bubble { font-size: 14px; }
   .cute-bubble.left { top: -26px; left: 0; }
   .cute-bubble.right { bottom: calc(100% + 64px); right: 4px; font-size: 13px; }
@@ -765,7 +930,8 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   .quiz-stack { flex-direction: column; gap: 12px; }
   .quiz-card-shot { width: 100%; border-radius: 18px; padding: 5px; }
   .quiz-card-shot img { border-radius: 12px; }
-  .quiz-card-shot.active, .quiz-card-shot.choice, .quiz-card-shot.ox, .quiz-card-shot.short { transform: none; }
+  .quiz-card-shot.active, .quiz-card-shot.choice, .quiz-card-shot.ox, .quiz-card-shot.short, .quiz-card-shot.is-featured { transform: none; }
+  .quiz-card-shot.is-featured { border-color: #A7F3D0; box-shadow: 0 24px 48px -20px rgba(16, 185, 129, .26), 0 4px 12px rgba(17, 24, 39, .06); }
 
   .bonus-grid { gap: 16px; }
   .bonus-col { padding: 20px; border-radius: 20px; gap: 16px; }
