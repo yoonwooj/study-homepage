@@ -674,7 +674,16 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   box-shadow: 0 22px 48px -18px rgba(17, 24, 39, .16), 0 4px 12px rgba(17, 24, 39, .05);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
-.quiz-card-shot img { border-radius: 14px; border: 1px solid #F1F3F5; }
+.quiz-card-shot img {
+  border-radius: 14px;
+  border: 1px solid #F1F3F5;
+  /* 세 카드 이미지 영역을 같은 비율(879×537)로 고정 — O/X·주관식·5지선다 높이 통일 */
+  width: 100%;
+  aspect-ratio: 879 / 537;
+  object-fit: contain;
+  object-position: center;
+  background: #F6F7FB;
+}
 .quiz-card-shot.ox,
 .quiz-card-shot.choice {
   z-index: 1;
