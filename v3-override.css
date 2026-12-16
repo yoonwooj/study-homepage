@@ -933,6 +933,7 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   .quiz-card-shot.active, .quiz-card-shot.choice, .quiz-card-shot.ox, .quiz-card-shot.short, .quiz-card-shot.is-featured { transform: none; }
   .quiz-card-shot.is-featured { border-color: #A7F3D0; box-shadow: 0 24px 48px -20px rgba(16, 185, 129, .26), 0 4px 12px rgba(17, 24, 39, .06); }
 
+  #bonus .bonus-br { display: none; }
   .bonus-grid { gap: 16px; }
   .bonus-col { padding: 20px; border-radius: 20px; gap: 16px; }
   .bonus-text h3 { font-size: 19px; }
