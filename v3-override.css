@@ -383,8 +383,8 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   word-break: keep-all;
 }
 
-/* 5장 카드 배치: PC는 위 3장 + 아래 2장 가운데 정렬 */
-@media (min-width: 820px) {
+/* 5장 카드 배치: 태블릿은 위 3장 + 아래 2장 가운데 정렬 */
+@media (min-width: 820px) and (max-width: 1023px) {
   .why-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
@@ -397,6 +397,42 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   .why-item:nth-child(5) {
     grid-column: 4 / span 2;
   }
+}
+
+/* PC는 01~05번 카드 한 줄 5열 */
+@media (min-width: 1024px) {
+  #why .section-inner { max-width: 1320px; }
+  .why-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .why-item {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+  .why-item:nth-child(4),
+  .why-item:nth-child(5) {
+    grid-column: auto;
+  }
+  .why-item h3 {
+    font-size: 17px;
+  }
+  .why-item p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+/* 좁은 PC(1024~1199px)는 카드 여백·글자를 조금 줄여 5장을 넣는다 */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .why-grid { gap: 12px; }
+  .why-item { padding: 22px 16px; }
+  .why-item h3 { font-size: 16px; }
+  .why-item p { font-size: 13.5px; }
 }
 
 /* ---------- 월간 학습 결과표 ---------- */
