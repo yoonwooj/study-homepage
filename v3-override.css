@@ -32,7 +32,7 @@
   --ink-mute: #9CA3AF;
   --green: #10B981;
   --green-hover: #059669;
-  --green-strong: #16A34A;
+  --green-strong: #10B981;
   --green-deep: #047857;
   --green-soft: #ECFDF5;
   --green-bg: #ECFDF5;
@@ -195,13 +195,13 @@ h1, h2, h3, h4, strong { color: var(--ink); }
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
-  background: var(--green);
+  background: linear-gradient(135deg, #10B981 0%, #2BC48F 55%, #34D399 100%);
   color: #FFFFFF;
   box-shadow: 0 10px 24px rgba(16, 185, 129, .24);
   transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 .cta-btn-lg:hover {
-  background: var(--green-hover);
+  background: linear-gradient(135deg, #059669 0%, #10B981 60%, #2BC48F 100%);
   transform: translateY(-1px);
   box-shadow: 0 14px 28px rgba(16, 185, 129, .28);
 }
@@ -822,11 +822,11 @@ h1, h2, h3, h4, strong { color: var(--ink); }
 }
 .bottom-cta .cta-btn-lg {
   position: relative;
-  background: var(--green);
+  background: linear-gradient(135deg, #10B981 0%, #2BC48F 55%, #34D399 100%);
   color: #FFFFFF;
   box-shadow: 0 12px 26px rgba(16, 185, 129, .26);
 }
-.bottom-cta .cta-btn-lg:hover { background: #34D399; }
+.bottom-cta .cta-btn-lg:hover { background: linear-gradient(135deg, #059669 0%, #10B981 60%, #2BC48F 100%); }
 .bottom-cta-wrap { background: #FFFFFF; }
 
 /* ---------- 푸터 ---------- */
