@@ -897,8 +897,80 @@
       box-shadow: 0 18px 40px rgba(0, 184, 98, 0.14);
       border-color: var(--green);
     }
+    @media (max-width: 819px) {
+      /* 태블릿·모바일: 가운데 카드 중심의 겹침형 스와이프 */
+      #subjects .quiz-stack {
+        width: 100%;
+        max-width: 680px;
+        height: clamp(230px, 55vw, 390px);
+        margin: 0 auto;
+        display: block;
+        overflow: hidden;
+        touch-action: pan-y;
+        isolation: isolate;
+      }
+      #subjects .quiz-card-shot {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(70%, 430px);
+        max-width: none;
+        margin: 0;
+        transform: translate(-50%, -50%) scale(.8);
+        opacity: .58;
+        z-index: 1;
+        cursor: grab;
+        transition: transform .48s cubic-bezier(.22,.75,.25,1), opacity .48s ease, box-shadow .48s ease;
+        will-change: transform;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #subjects .quiz-card-shot.is-prev {
+        transform: translate(calc(-50% - 43%), -50%) scale(.8);
+        z-index: 2;
+      }
+      #subjects .quiz-card-shot.is-next {
+        transform: translate(calc(-50% + 43%), -50%) scale(.8);
+        z-index: 2;
+      }
+      #subjects .quiz-card-shot.is-current {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        z-index: 5;
+        box-shadow: 0 18px 42px rgba(25, 31, 40, .14);
+      }
+      #subjects .quiz-card-shot.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      #subjects .quiz-card-shot.active {
+        border-color: var(--green);
+      }
+      .quiz-carousel-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 18px auto 0;
+      }
+      .quiz-carousel-dots button {
+        width: 7px;
+        height: 7px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--line-strong);
+        cursor: pointer;
+        transition: width .2s ease, background .2s ease;
+      }
+      .quiz-carousel-dots button[aria-current="true"] {
+        width: 22px;
+        border-radius: 99px;
+        background: var(--green);
+      }
+    }
     @media (max-width: 600px) {
-      .quiz-stack { width: calc(100% + 16px); margin-left: -8px; }
+      .quiz-stack { width: 100%; margin-left: 0; }
     }
     @media (min-width: 820px) {
       .quiz-stack {
@@ -1652,8 +1724,14 @@
       btn.setAttribute('aria-expanded', 'false');
     }
     function focusQuizCard(el) {
-      document.querySelectorAll('.quiz-card-shot').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
+      const cards = Array.from(document.querySelectorAll('#subjects .quiz-card-shot'));
+      if (window.matchMedia('(min-width: 820px)').matches) {
+        cards.forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        return;
+      }
+      const index = cards.indexOf(el);
+      if (index >= 0 && window.step20QuizCarousel) window.step20QuizCarousel.go(index);
     }
     function toggleFaq(btn) {
       const item = btn.closest('.faq-item');
@@ -1686,6 +1764,115 @@
           window.scrollTo({ top: Math.max(0, top), behavior: smoothBehavior() });
         });
       });
+    })();
+
+    /* #subjects: 태블릿·모바일용 겹침형 스와이프 캐러셀 */
+    (function () {
+      const root = document.querySelector('#subjects .quiz-stack');
+      if (!root) return;
+      const cards = Array.from(root.querySelectorAll('.quiz-card-shot'));
+      if (cards.length < 2) return;
+      const mobileQuery = window.matchMedia('(max-width: 819px)');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let active = 1;
+      let timer = 0;
+      let startX = 0;
+      let startY = 0;
+      let dragging = false;
+      let dots = null;
+      const INTERVAL = 3800;
+
+      function render() {
+        cards.forEach(function (card, index) {
+          card.classList.remove('is-prev', 'is-current', 'is-next', 'is-hidden', 'active');
+          const offset = (index - active + cards.length) % cards.length;
+          if (offset === 0) {
+            card.classList.add('is-current', 'active');
+            card.setAttribute('aria-current', 'true');
+          } else if (offset === 1) {
+            card.classList.add('is-next');
+            card.removeAttribute('aria-current');
+          } else if (offset === cards.length - 1) {
+            card.classList.add('is-prev');
+            card.removeAttribute('aria-current');
+          } else {
+            card.classList.add('is-hidden');
+            card.removeAttribute('aria-current');
+          }
+        });
+        if (dots) {
+          Array.from(dots.children).forEach(function (dot, index) {
+            dot.setAttribute('aria-current', index === active ? 'true' : 'false');
+          });
+        }
+      }
+      function go(index) {
+        active = (index + cards.length) % cards.length;
+        render();
+        restart();
+      }
+      function stop() {
+        if (timer) window.clearInterval(timer);
+        timer = 0;
+      }
+      function start() {
+        stop();
+        if (!mobileQuery.matches || reduceMotion.matches || document.hidden) return;
+        timer = window.setInterval(function () { active = (active + 1) % cards.length; render(); }, INTERVAL);
+      }
+      function restart() { start(); }
+
+      dots = document.createElement('div');
+      dots.className = 'quiz-carousel-dots';
+      dots.setAttribute('aria-label', '문제 유형 이미지 선택');
+      cards.forEach(function (_, index) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', (index + 1) + '번째 이미지 보기');
+        dot.addEventListener('click', function () { go(index); });
+        dots.appendChild(dot);
+      });
+      root.insertAdjacentElement('afterend', dots);
+
+      root.addEventListener('pointerdown', function (event) {
+        if (!mobileQuery.matches) return;
+        startX = event.clientX;
+        startY = event.clientY;
+        dragging = true;
+        stop();
+      }, { passive: true });
+      root.addEventListener('pointerup', function (event) {
+        if (!dragging || !mobileQuery.matches) return;
+        dragging = false;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          active = (active + (dx < 0 ? 1 : -1) + cards.length) % cards.length;
+          render();
+        }
+        start();
+      }, { passive: true });
+      root.addEventListener('pointercancel', function () { dragging = false; start(); }, { passive: true });
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      document.addEventListener('visibilitychange', start);
+      function onLayoutChange() {
+        if (mobileQuery.matches) {
+          render();
+          start();
+        } else {
+          stop();
+          if (dots) dots.hidden = true;
+          cards.forEach(function (card) {
+            card.classList.remove('is-prev', 'is-current', 'is-next', 'is-hidden');
+          });
+        }
+        if (dots) dots.hidden = !mobileQuery.matches;
+      }
+      window.step20QuizCarousel = { go: go };
+      onLayoutChange();
+      if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onLayoutChange);
+      else if (mobileQuery.addListener) mobileQuery.addListener(onLayoutChange);
     })();
 
     /* #bonus 섹션의 하루한자·오늘의 영어명언 카드 자동 스크롤
